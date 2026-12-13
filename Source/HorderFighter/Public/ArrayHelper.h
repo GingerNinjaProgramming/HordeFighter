@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "FileCacheUtilities.h"
 #include "Kismet/BlueprintFunctionLibrary.h"
 #include "ArrayHelper.generated.h"
 
@@ -14,4 +15,13 @@ class HORDERFIGHTER_API UArrayHelper : public UBlueprintFunctionLibrary
 {
 	GENERATED_BODY()
 	
+public:
+	
+	UFUNCTION(BlueprintCallable,  Category = "Array",CustomThunk,meta = (ArrayParm = "TargetArray", ArrayTypeDependentParams = "OutputItem,CurrentArrayItem" ))
+	static bool CycleArray(const TArray<int32>& TargetArray,const int32 CurrentArrayItem,const bool GetPreviousItem,int32& OutputItem); 
+	DECLARE_FUNCTION(execCycleArray);
 };
+
+
+
+

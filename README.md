@@ -55,6 +55,15 @@ These include
 
 One of things I made for the enemy logic was a enemy base class. This would be used as the parent for all enemies acting as a template/blueprint for them without ever being used directly. This was good to do as general behaviors shared between all enemies, like the functions under the enemy interface, they could be defined in the base class and then used in the child classes. Along with allowing for overrides to these functions in the children of the base if another enemy has different logic (like for attacking logic) while still being able to reference them as the base class when it comes to general non-specific casting calls in the behavior trees. Additionally using instance editable variables in the child and base classes allowed for enemies of the same type to have unique values to be set. For example using this two ranged enemies can run the exact the same logic but have a different "DefaultGun" set per instance meaning they will act the exact same just the gun they are using would be different with no additional effort on the side of the developer as long as the gun in question is already made.
 
+For this I have also made a enemy AI Controller loosely following a smart AI tutorial on Youtube (Smart Enemy AI | Tutorial in Unreal Engine 5 (UE5), s.d.) while also modifying it to fit my own modular programming principles and to make it easier to reuse. This controller is used to manage all AI stimulus and other relevant data and process them into actions on the AI character. The primary component of this controller is the AI perception component which gives the pawn its controlling the ability to perceive different AI stimuli and give me the ability to process all that stimuli data to make the enemy AI more intelligent. For the purposes of this project the AI can perceive sight,sound and damage (which can all be configured on the AI perception component). Using this stimuli data I have functions in built to switch between different AI states depending on what sense is being triggered and what state the enemy is currently in. These states are:
+
+* Passive - No Stimuli read, Just patrolling
+* Attacking - Can detect the player, Chases player then attacks once in attack distance
+* Investigating - Can sense player but cannot see player, Goes to location of stimuli (mainly sound)
+* Seeking - Lost sight of player after Attacking, Goes to last seen location and checks area
+* Frozen - Inactive state for getting hit for example
+* Dead - Inactive when dead before being removed completely
+
 ### New Approaches
 
 ### User Testing
@@ -82,5 +91,9 @@ Sweet Sounds SFX - https://coffeevalenbat.itch.io/sweet-sounds-sfx-pack
 ## References
 
 How To Make A Third Person Shooter - Unreal Engine 5 Tutorial (2024) Directed by Pitchfork Academy. At: https://www.youtube.com/watch?v=-IM5IE_XiLI (Accessed  08/12/2026).
+
+Smart Enemy AI | Tutorial in Unreal Engine 5 (UE5) (s.d.) At: https://youtube.com/playlist?list=PLNwKK6OwH7eW1n49TW6-FmiZhqRn97cRy&si=Kgc_lnbF7dsTyVZx (Accessed  12/12/2026).
+
+
 
 
