@@ -15,9 +15,11 @@ class HORDERFIGHTER_API UCustomPlayerMappableKeySettings : public UPlayerMappabl
 {
 	GENERATED_BODY()
 	
-	UPROPERTY(EditAnywhere)
+	UPROPERTY(EditAnywhere, Category="Secondary Input")
+    FKey key;
+
+	UPROPERTY(EditAnywhere, Category="Secondary Input")
 	EPlayerMappableKeySlot Slot;
 	
-	UPROPERTY(EditAnywhere)
-	FKey key;
+	
 };
