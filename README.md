@@ -22,7 +22,6 @@ For my research for this project I intend to look into further detailing into Un
 
 ### Source
 
-
 ## Implementation
 
 ### Process
@@ -33,7 +32,9 @@ Coming into this project I had already been working in unreal for a better part 
 
 I began my project development by working on a basic shooter character in unreal engine. At this point I had already made some dummy gun blueprints from previous projects that I intended on upgrading but with that I started on a animation blueprint for the shooter character. I did this by following a youtube tutorial detailing how to use animation blueprints as in this I'm quite inexperienced (How To Make A Third Person Shooter - Unreal Engine 5 Tutorial, 2024).
 
-[IMAGE OF ANIM BLUEPRINT]
+![](https://file.garden/aSY-yx_ZmANpQe1l/Year2Tasks/CrossPlatform/Screenshot%202026-12-16%20174900.png)
+
+![](https://file.garden/aSY-yx_ZmANpQe1l/Year2Tasks/CrossPlatform/Screenshot%202026-12-16%20174853.png)
 
 After this the next big thing I worked on was the enemy AI for the game using the unreal behavior tree system. The enemy AI consists of many different systems working in tandem to get a result that feels like a somewhat intelligent enemy. In unreal to make an AI enemy there are multiple different objects you need to get the result you want and the relative success of an enemy AI is based on how well you understand each of these components and what role they should serve into the whole that is a functioning enemy. 
 
@@ -64,6 +65,20 @@ For this I have also made a enemy AI Controller loosely following a smart AI tut
 * Frozen - Inactive state for getting hit for example
 * Dead - Inactive when dead before being removed completely
 
+![](https://file.garden/aSY-yx_ZmANpQe1l/Year2Tasks/CrossPlatform/Screenshot%202026-12-16%20175606.png)
+
+![](https://file.garden/aSY-yx_ZmANpQe1l/Year2Tasks/CrossPlatform/Screenshot%202026-12-16%20175619.png)
+
+![](https://file.garden/aSY-yx_ZmANpQe1l/Year2Tasks/CrossPlatform/Screenshot%202026-12-16%20175203.png)
+
+![](https://file.garden/aSY-yx_ZmANpQe1l/Year2Tasks/CrossPlatform/Screenshot%202026-12-16%20175140.png)
+
+![](https://file.garden/aSY-yx_ZmANpQe1l/Year2Tasks/CrossPlatform/Screenshot%202026-12-16%20175152.png)
+
+![](https://file.garden/aSY-yx_ZmANpQe1l/Year2Tasks/CrossPlatform/Screenshot%202026-12-16%20175146.png)
+
+![](https://file.garden/aSY-yx_ZmANpQe1l/Year2Tasks/CrossPlatform/Screenshot%202026-12-16%20175130.png)
+
 For this project I have also worked on a save system that allows the player to save and load relevant data through a handy widget. To do this in unreal engine I created my own custom save game object in unreal holding the data I wanted to save for the project (being the date and time of the save and the wave number the player was at). Now in the save game widget when the save button was pressed the game runs a function called "GatherDataFromObjects" which is used by passing a save game object through as a input and then outputting an updated save game object with the data from all the objects in the game with data to save. This is done by using a interface that all objects with data to save and load have on them called "BPI_SaveableObject". This interface has two functions of them for two different purposes. First being the "LoadSaveData" Function which takes the save game object as input allowing each of the objects with the interface on then to use the data on the object to load themselves in the world with the relevant data they need. The other is the "SaveData" function which works by having the save object again passed as a input into the function. However this time,rather than being passed as a blank copy of the save object with all the data inside it, it is now passed by reference meaning any changes to the object inside the function will effect the save game currently loaded. This means that each actor implementing this function can set new values to the variables on the save game object therefore saving the new data to the object. Now on the global instance (which is an object that will never get deleted during runtime) where the currently loaded save (and saving in general) is handled it has three primary functions for the mechanics of saving. These being:
 
 * To Save
@@ -79,6 +94,14 @@ Along with this when a save is loaded or saved, that currant save object is also
 Additionally as another note the global instance stores a map of a save number as a key and the save data as the value which is used to store all saves currently in storage and this map is used to reference the saves if you are looking for a specific save file or if you need to do something with the context of all the save. An example of this is this map is used to generate the initial widget for saving and loading with all the save slots and relevant data like the date and time of the save for style. 
 
 The other primary thing that was made for the purpose of this project, was a full options menu including visual,controller and audio settings along with ensuring all HUD elements in the game adhere to both the 16:9 resolution and the 16:10 resolution required for games on the steam deck and all resolutions in general. The audio menu is made by utilizing the unreal engine audio mix and class system. The audio class is used to group different audio files together under one classification, like sfx,music,general, and have the audio classes effect each other by connecting the classes to each other. In the case of this project I use this to have sfx and music under their own classification that can be altered to alter all sounds with the sound class applied and then having the master sound class to further affect these two sound classes value (so if the sfx classes volume is 1.0 but the master class is 0 then the net result will be a 0 on the sfx class and all other classes connected to the master class).  Then the audio mix class acts as a hub for all the sound classes and is used to alter the values on the classes on the mix.  
+
+![](https://file.garden/aSY-yx_ZmANpQe1l/Year2Tasks/CrossPlatform/Screenshot%202026-12-16%20175933.png)
+
+![](https://file.garden/aSY-yx_ZmANpQe1l/Year2Tasks/CrossPlatform/Screenshot%202026-12-16%20175919.png)
+
+![](https://file.garden/aSY-yx_ZmANpQe1l/Year2Tasks/CrossPlatform/Screenshot%202026-12-16%20175922.png)
+
+![](https://file.garden/aSY-yx_ZmANpQe1l/Year2Tasks/CrossPlatform/Screenshot%202026-12-16%20180002.png)
 
 ### New Approaches
 
