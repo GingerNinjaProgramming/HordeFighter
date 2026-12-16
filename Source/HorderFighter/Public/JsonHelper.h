@@ -22,6 +22,7 @@ public:
 	 * @param _otherString The string you are adding to the core string
 	 * @return Returns the combined Json string
 	 */
+	UFUNCTION(BlueprintCallable, Category="JSON", meta = (ToolTip = "Combines two Json strings into one"))
 	static FString CombineJsonString(FString _coreString, FString _otherString);
 
 	/**
