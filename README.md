@@ -176,7 +176,7 @@ Animation Starter Pack - https://fab.com/s/5b8a9c9d3c77
 
 Sweet Sounds SFX - https://coffeevalenbat.itch.io/sweet-sounds-sfx-pack
 
-Tree Models - https://fab.com/s/d40072842de3
+Tree Models - https://fab.com/s/653e000aff33
 
 ## References
 
