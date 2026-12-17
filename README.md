@@ -6,13 +6,15 @@ Student NO: 2500411
 
 Date: 18/12/2026
 
-Repository Link
+[Repository Link](https://github.com/GingerNinjaProgramming/HordeFighter)
 
-Build Link
+[Build Link](https://gingerprogrammer.itch.io/horder-shooter)
 
 ## Project Outline
 
-The outline for this project was to at minimum make a game demo/prototype that can run on more than one platform. To this end this game needs to have moderately developed features, UI and a save system along with making sure all of this works on both platforms you are targeting for this project. For my project I went for making a 3D horde shooter game where you defeat groups of enemies with the amount scaling via what wave you are on. My target platforms are windows and the steam deck.
+![](https://giffiles.alphacoders.com/221/221633.gif)
+
+The outline for this project was to at minimum make a game demo/prototype that can run on more than one platform. To this end this game needs to have moderately developed features, UI and a save system along with making sure all of this works on both platforms you are targeting for this project. For my project I went for making a 3D horde shooter game, similar to games like Helldivers 2 (Helldivers 2, 2026), where you defeat groups of enemies with the amount scaling via what wave you are on. My target platforms are windows and the steam deck.
 
 ## Research
 
@@ -54,9 +56,17 @@ These include
 
 * Event Dispatchers - A good amount of events used around my logic here can be good for similar reasons as to why interfaces are good as having a enemy base with a bunch of events for different actions can make it very easy for other objects in the scene to also activate behaviors responding to the same stimuli
 
+![](https://file.garden/aSY-yx_ZmANpQe1l/Year2Tasks/CrossPlatform/Screenshot%202026-12-17%20201338.png)
+
+![](https://file.garden/aSY-yx_ZmANpQe1l/Year2Tasks/CrossPlatform/Screenshot%202026-12-17%20201348.png)
+
+![](https://file.garden/aSY-yx_ZmANpQe1l/Year2Tasks/CrossPlatform/Screenshot%202026-12-17%20201358.png)
+
 One of things I made for the enemy logic was a enemy base class. This would be used as the parent for all enemies acting as a template/blueprint for them without ever being used directly. This was good to do as general behaviors shared between all enemies, like the functions under the enemy interface, they could be defined in the base class and then used in the child classes. Along with allowing for overrides to these functions in the children of the base if another enemy has different logic (like for attacking logic) while still being able to reference them as the base class when it comes to general non-specific casting calls in the behavior trees. Additionally using instance editable variables in the child and base classes allowed for enemies of the same type to have unique values to be set. For example using this two ranged enemies can run the exact the same logic but have a different "DefaultGun" set per instance meaning they will act the exact same just the gun they are using would be different with no additional effort on the side of the developer as long as the gun in question is already made.
 
 For this I have also made a enemy AI Controller loosely following a smart AI tutorial on Youtube (Smart Enemy AI | Tutorial in Unreal Engine 5 (UE5), s.d.) while also modifying it to fit my own modular programming principles and to make it easier to reuse. This controller is used to manage all AI stimulus and other relevant data and process them into actions on the AI character. The primary component of this controller is the AI perception component which gives the pawn its controlling the ability to perceive different AI stimuli and give me the ability to process all that stimuli data to make the enemy AI more intelligent. For the purposes of this project the AI can perceive sight,sound and damage (which can all be configured on the AI perception component). Using this stimuli data I have functions in built to switch between different AI states depending on what sense is being triggered and what state the enemy is currently in. These states are:
+
+![](https://file.garden/aSY-yx_ZmANpQe1l/Year2Tasks/CrossPlatform/image_2026-12-17_201256071.png)
 
 * Passive - No Stimuli read, Just patrolling
 * Attacking - Can detect the player, Chases player then attacks once in attack distance
@@ -93,6 +103,18 @@ Along with this when a save is loaded or saved, that currant save object is also
 
 Additionally as another note the global instance stores a map of a save number as a key and the save data as the value which is used to store all saves currently in storage and this map is used to reference the saves if you are looking for a specific save file or if you need to do something with the context of all the save. An example of this is this map is used to generate the initial widget for saving and loading with all the save slots and relevant data like the date and time of the save for style. 
 
+![](https://file.garden/aSY-yx_ZmANpQe1l/Year2Tasks/CrossPlatform/Screenshot%202026-12-17%20200940.png)
+
+![](https://file.garden/aSY-yx_ZmANpQe1l/Year2Tasks/CrossPlatform/Screenshot%202026-12-17%20200958.png)
+
+![](https://file.garden/aSY-yx_ZmANpQe1l/Year2Tasks/CrossPlatform/Screenshot%202026-12-17%20200949.png)
+
+![](https://file.garden/aSY-yx_ZmANpQe1l/Year2Tasks/CrossPlatform/Screenshot%202026-12-17%20200953.png)
+
+![](https://file.garden/aSY-yx_ZmANpQe1l/Year2Tasks/CrossPlatform/Screenshot%202026-12-17%20200945.png)
+
+
+
 The other primary thing that was made for the purpose of this project, was a full options menu including visual,controller and audio settings along with ensuring all HUD elements in the game adhere to both the 16:9 resolution and the 16:10 resolution required for games on the steam deck and all resolutions in general. The audio menu is made by utilizing the unreal engine audio mix and class system. The audio class is used to group different audio files together under one classification, like sfx,music,general, and have the audio classes effect each other by connecting the classes to each other. In the case of this project I use this to have sfx and music under their own classification that can be altered to alter all sounds with the sound class applied and then having the master sound class to further affect these two sound classes value (so if the sfx classes volume is 1.0 but the master class is 0 then the net result will be a 0 on the sfx class and all other classes connected to the master class).  Then the audio mix class acts as a hub for all the sound classes and is used to alter the values on the classes on the mix.  
 
 ![](https://file.garden/aSY-yx_ZmANpQe1l/Year2Tasks/CrossPlatform/Screenshot%202026-12-16%20175933.png)
@@ -109,6 +131,8 @@ In this project, my main new approach was taking old systems made from previous 
 
 ### User Testing
 
+![](https://file.garden/aSY-yx_ZmANpQe1l/Year2Tasks/CrossPlatform/image_2026-12-17_200109426.png)
+
 Throughout my project, I did not get as much direct user testing as I would of liked to get. However when developing systems such as the menu I did utilize indirect forms of user feedback such as open ended google forms to get an idea for the types of things players would want to see inside on a options menu. I think for future projects I want to improve on getting as playable prototype a lot faster as to be able to run proper play tests and get the valuable feedback they provide.
 
 ## Instructions To Install/Run
@@ -116,7 +140,8 @@ Throughout my project, I did not get as much direct user testing as I would of l
 Download build files and unzip them
 
 Windows - Run the exe
-Steam deck - Upload the exe to the deck and use the proton compat layer to use the exe on the steam deck
+
+Steam Deck - Upload the exe to the Deck and use the proton compat layer to use the exe on the Steam Deck
 
 ## Reflection
 
@@ -134,17 +159,34 @@ Next time, I am going to try and follow a more ordered process to working on my 
 
 ## Declared Assets
 
+Version Control: **Git / Github**
+
+Engine - Unreal Engine 5.8
+
+AI used:
+
+* Github Copilot was used to generate some commit messages on longer breaths of work
+* Chatgpt was used to help debug some problems throughout the project
+
+**NO GENERATIVE AI WAS USED FOR ANY PART OF THIS PROJECT**
+
 NEON WEX - Free Muzzle Flash FX - https://fab.com/s/a43fbb35c152
 
 Animation Starter Pack - https://fab.com/s/5b8a9c9d3c77
 
 Sweet Sounds SFX - https://coffeevalenbat.itch.io/sweet-sounds-sfx-pack
 
+Tree Models - https://fab.com/s/d40072842de3
+
 ## References
 
-How To Make A Third Person Shooter - Unreal Engine 5 Tutorial (2024) Directed by Pitchfork Academy. At: https://www.youtube.com/watch?v=-IM5IE_XiLI (Accessed  08/12/2026).
+How To Make A Third Person Shooter - Unreal Engine 5 Tutorial (2024) Directed by Pitchfork Academy. At: https://www.youtube.com/watch?v=-IM5IE_XiLI
 
-Smart Enemy AI | Tutorial in Unreal Engine 5 (UE5) (s.d.) At: https://youtube.com/playlist?list=PLNwKK6OwH7eW1n49TW6-FmiZhqRn97cRy&si=Kgc_lnbF7dsTyVZx (Accessed  12/12/2026).
+Smart Enemy AI | Tutorial in Unreal Engine 5 (UE5) (s.d.) At: https://youtube.com/playlist?list=PLNwKK6OwH7eW1n49TW6-FmiZhqRn97cRy&si=Kgc_lnbF7dsTyVZx
+
+Helldivers 2 (2026) In: Wikipedia. At: https://en.wikipedia.org/w/index.php?title=Helldivers_2&oldid=1391697474
+
+
 
 
 
